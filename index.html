@@ -1,4 +1,5 @@
 <!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -8,60 +9,342 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
 :root{
-  --berry:#6D1746; --rose:#C98AA5; --blush:#F0DAE2; --sand:#EADDD4; --gold:#C6A66B;
-  --ink:#3a2030; --paper:#fff;
+  --berry:#6D1746;
+  --rose:#C98AA5;
+  --blush:#F0DAE2;
+  --sand:#EADDD4;
+  --gold:#C6A66B;
+  --ink:#3a2030;
+  --paper:#fff;
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
+
 html{scroll-behavior:smooth;scroll-padding-top:120px}
 html{color-scheme:light}
-body{background:var(--paper);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font-family:'Montserrat',sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+
+body{
+  background:var(--paper);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  font-family:'Montserrat',sans-serif;
+  color:var(--ink);
+  line-height:1.6;
+}
+
 header{text-align:center;padding:64px 0 40px}
-.wm-top{font-family:'Cinzel',serif;letter-spacing:.55em;font-size:clamp(14px,3.4vw,24px);color:var(--berry);padding-left:.55em}
-.wm-main{font-family:'Cormorant Garamond',serif;font-weight:700;color:var(--berry);font-size:clamp(48px,11vw,96px);line-height:.95;letter-spacing:-.01em;text-transform:uppercase}
+
+.wm-top{
+  font-family:'Cinzel',serif;
+  letter-spacing:.55em;
+  font-size:clamp(14px,3.4vw,24px);
+  color:var(--berry);
+  padding-left:.55em;
+}
+
+.wm-main{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:700;
+  color:var(--berry);
+  font-size:clamp(48px,11vw,96px);
+  line-height:.95;
+  letter-spacing:-.01em;
+  text-transform:uppercase;
+}
+
 .logo{display:block;width:min(560px,86%);margin:0 auto}
 .logo img{width:100%;height:auto;display:block}
-.tag{margin-top:22px;font-family:'Cinzel',serif;letter-spacing:.22em;font-size:clamp(11px,2.4vw,15px);color:var(--berry);text-transform:uppercase}
-.rule{width:80px;height:2px;background:var(--gold);margin:22px auto}
-.intro{max-width:680px;margin:0 auto;font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--ink);text-wrap:balance}
-.bar{position:sticky;z-index:10;background:var(--paper);border-top:1px solid var(--sand);border-bottom:1px solid var(--sand);padding:12px 0;top:env(safe-area-inset-top,0px)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:11}
-.bar-inner{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
-#q{width:100%;padding:11px 16px;border:1px solid var(--rose);border-radius:999px;font:inherit;font-size:14px;color:var(--ink);background:var(--paper);outline:none}
-#q:focus{border-color:var(--berry);box-shadow:0 0 0 3px var(--blush)}
-.cats{max-width:1100px;margin:0 auto;padding:28px 0 8px;text-align:center}
-.cats h3{font-family:'Cinzel',serif;font-weight:500;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--berry);margin-bottom:14px}
-.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px}
-.jump a{flex:none;text-decoration:none;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--berry);border:1px solid var(--rose);border-radius:999px;padding:6px 14px;background:var(--paper);transition:.15s}
-.jump a:hover{background:var(--berry);color:var(--paper);border-color:var(--berry)}
-main{max-width:1100px;margin:0 auto;padding:20px 0 80px}
+
+.tag{
+  margin-top:22px;
+  font-family:'Cinzel',serif;
+  letter-spacing:.22em;
+  font-size:clamp(11px,2.4vw,15px);
+  color:var(--berry);
+  text-transform:uppercase;
+}
+
+.rule{
+  width:80px;
+  height:2px;
+  background:var(--gold);
+  margin:22px auto;
+}
+
+.intro{
+  max-width:680px;
+  margin:0 auto;
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;
+  color:var(--ink);
+  text-wrap:balance;
+}
+
+.bar{
+  position:sticky;
+  z-index:10;
+  background:var(--paper);
+  border-top:1px solid var(--sand);
+  border-bottom:1px solid var(--sand);
+  padding:12px 0;
+  top:env(safe-area-inset-top,0px);
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0 0 auto;
+  height:env(safe-area-inset-top,0px);
+  background:var(--paper);
+  z-index:11;
+}
+
+.bar-inner{
+  max-width:1100px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+#q{
+  width:100%;
+  padding:11px 16px;
+  border:1px solid var(--rose);
+  border-radius:999px;
+  font:inherit;
+  font-size:14px;
+  color:var(--ink);
+  background:var(--paper);
+  outline:none;
+}
+
+#q:focus{
+  border-color:var(--berry);
+  box-shadow:0 0 0 3px var(--blush);
+}
+
+.cats{
+  max-width:1100px;
+  margin:0 auto;
+  padding:28px 0 8px;
+  text-align:center;
+}
+
+.cats h3{
+  font-family:'Cinzel',serif;
+  font-weight:500;
+  font-size:13px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--berry);
+  margin-bottom:14px;
+}
+
+.jump{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px 10px;
+}
+
+.jump a{
+  flex:none;
+  text-decoration:none;
+  font-size:12px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--berry);
+  border:1px solid var(--rose);
+  border-radius:999px;
+  padding:6px 14px;
+  background:var(--paper);
+  transition:.15s;
+}
+
+.jump a:hover{
+  background:var(--berry);
+  color:var(--paper);
+  border-color:var(--berry);
+}
+
+main{
+  max-width:1100px;
+  margin:0 auto;
+  padding:20px 0 80px;
+}
+
 section{margin-top:48px}
-section h2{font-family:'Cinzel',serif;font-weight:500;color:var(--berry);font-size:clamp(20px,4vw,28px);letter-spacing:.14em;text-transform:uppercase}
-section h2::after{content:"";display:block;width:56px;height:2px;background:var(--gold);margin-top:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px;margin-top:24px}
-.card{background:var(--paper);border:1px solid var(--sand);border-radius:16px;padding:26px 18px 22px;text-align:center;transition:.2s}
-.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(109,23,70,.12);border-color:var(--rose)}
-.photo{width:112px;height:112px;border-radius:50%;margin:0 auto 14px;overflow:hidden;border:3px solid var(--blush);outline:1px solid var(--gold);outline-offset:3px;background:var(--blush);display:flex;align-items:center;justify-content:center}
-.photo img{width:100%;height:100%;object-fit:cover;display:block}
-.photo span{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:600;color:var(--berry)}
-.name{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--berry);line-height:1.15}
-.cat{margin-top:4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);font-weight:500}
-.btn{display:inline-block;margin-top:16px;text-decoration:none;font-size:12px;letter-spacing:.08em;color:var(--berry);border:1px solid var(--berry);border-radius:999px;padding:8px 18px;transition:.15s;word-break:break-all}
-.btn:hover{background:var(--berry);color:var(--paper)}
-.none{display:none;text-align:center;margin-top:60px;font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--berry)}
-footer{text-align:center;padding:36px 16px;margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));background:var(--sand);font-family:'Cinzel',serif;letter-spacing:.18em;font-size:12px;color:var(--berry);text-transform:uppercase}
-footer b{display:block;font-weight:600;margin-top:6px}
-@media(min-width:720px){#q{max-width:360px;margin:0 auto;display:block}}
-.location{margin-top:5px;font-size:12px;color:#777;font-weight:400}
+
+section h2{
+  font-family:'Cinzel',serif;
+  font-weight:500;
+  color:var(--berry);
+  font-size:clamp(20px,4vw,28px);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+
+section h2::after{
+  content:"";
+  display:block;
+  width:56px;
+  height:2px;
+  background:var(--gold);
+  margin-top:10px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:20px;
+  margin-top:24px;
+}
+
+.card{
+  background:var(--paper);
+  border:1px solid var(--sand);
+  border-radius:16px;
+  padding:26px 18px 22px;
+  text-align:center;
+  transition:.2s;
+}
+
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 26px rgba(109,23,70,.12);
+  border-color:var(--rose);
+}
+
+.photo{
+  width:112px;
+  height:112px;
+  border-radius:50%;
+  margin:0 auto 14px;
+  overflow:hidden;
+  border:3px solid var(--blush);
+  outline:1px solid var(--gold);
+  outline-offset:3px;
+  background:var(--blush);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.photo span{
+  font-family:'Cormorant Garamond',serif;
+  font-size:44px;
+  font-weight:600;
+  color:var(--berry);
+}
+
+.name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;
+  font-weight:600;
+  color:var(--berry);
+  line-height:1.15;
+}
+
+.cat{
+  margin-top:4px;
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--rose);
+  font-weight:500;
+}
+
+.location{
+  margin-top:5px;
+  font-size:12px;
+  color:#777;
+  font-weight:400;
+}
+
+.location:empty{
+  display:none;
+}
+
+.btn{
+  display:inline-block;
+  margin-top:16px;
+  text-decoration:none;
+  font-size:12px;
+  letter-spacing:.08em;
+  color:var(--berry);
+  border:1px solid var(--berry);
+  border-radius:999px;
+  padding:8px 18px;
+  transition:.15s;
+  word-break:break-all;
+}
+
+.btn:hover{
+  background:var(--berry);
+  color:var(--paper);
+}
+
+.none{
+  display:none;
+  text-align:center;
+  margin-top:60px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;
+  color:var(--berry);
+}
+
+footer{
+  text-align:center;
+  padding:36px 16px;
+  margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));
+  margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
+  background:var(--sand);
+  font-family:'Cinzel',serif;
+  letter-spacing:.18em;
+  font-size:12px;
+  color:var(--berry);
+  text-transform:uppercase;
+}
+
+footer b{
+  display:block;
+  font-weight:600;
+  margin-top:6px;
+}
+
+@media(min-width:720px){
+  #q{
+    max-width:360px;
+    margin:0 auto;
+    display:block;
+  }
+}
+
 </style>
 </head>
+
 <body>
+
 <header>
-    <a class="logo" href="https://www.designedbysisterhood.com" aria-label="Designed by Sisterhood home"><img src="logo.png" alt="Designed by Sisterhood"></a>
+  <a class="logo" href="https://www.designedbysisterhood.com" aria-label="Designed by Sisterhood home">
+    <img src="logo.png" alt="Designed by Sisterhood">
+  </a>
   <div class="rule"></div>
   <div class="tag">Sisterhood does Business</div>
-  <p class="intro" style="margin-top:18px">Meet the women of Designed by Sisterhood and the businesses they run.</p>
+  <p class="intro" style="margin-top:18px">
+    Meet the women of Designed by Sisterhood and the businesses they run.
+  </p>
 </header>
 
 <div class="cats">
@@ -76,94 +359,169 @@ footer b{display:block;font-weight:600;margin-top:6px}
 </div>
 
 <main id="main"></main>
-<div class="none" id="none">No members match your search.</div>
 
-<footer>Built on connection<b>Designed for growth</b></footer>
+<div class="none" id="none">
+  No members match your search.
+</div>
+
+<footer>
+  Built on connection
+  <b>Designed for growth</b>
+</footer>
 
 <script>
-/* To add a member: add one line below. Photo goes in /photos/ named exactly the handle, e.g. photos/brooklynpencil.jpg
-   Until a photo is uploaded, the card shows a monogram automatically. */
+
+/* MEMBER DIRECTORY
+   Add or remove members below.
+   Enter locations between the quotation marks.
+   Leave unknown locations blank.
+   Photos belong in the photos folder.
+*/
+
 const MEMBERS = [
-{name:"Alexa", handle:"theasetfreechapter", cat:"Faith", location:"Long Island, NY"},
-{name:"Angie", handle:"childcareguru_angie", cat:"Consulting", location:"Queens, NY"},
-{name:"Ariana", handle:"blessedorganix", cat:"Beauty Services", location:"Long Island, NY"},
-{name:"Barbara", handle:"bscasimirri", cat:"Finance", location:"Long Island, NY"},
-{name:"Chastity", handle:"brooklynpencil", cat:"Consulting", location:""},
-{name:"Cheryl", handle:"retreatintobooks", cat:"Retreats", location:""},
-{name:"Christina", handle:"thespotintottenville", cat:"Retail", location:"Staten Island, NY"},
-{name:"Cici", handle:"hair_bycici", cat:"Beauty Services", location:"Brooklyn, NY"},
-{name:"Cidel", handle:"beautybarbycp", cat:"Beauty Services"}, location:"Brooklyn, NY",}
-{name:"Deanna", handle:"taxandrelaxinc", cat:"Finance", location:"Ozone Park, NY"},
-{name:"Denise", handle:"thewanderingpage_li", cat:"Retail", location:"Bellmore, NY"},
-{name:"Destiny", handle:"inkspiredbydes", cat:"Beauty Services", location:"},
-{name:"Destiny", handle:"glambydes", cat:"Beauty Services"", location:"Hauppauge, NY"},
-{name:"Elisa", handle:"elisa.irvolino", cat:"Culinary"", location:"},
-{name:"Erika", handle:"redefining_strength_coach", cat:"Coaching"", location:"},
-{name:"Evie", handle:"wesnappedny", cat:"Entertainment"", location:"},
-{name:"Faith", handle:"theartsytravelista", cat:"Travel Advisor", location:"", location:""},
-{name:"Gabriella", handle:"lashaholics.g", cat:"Beauty Services", location:""},
-{name:"Helen", handle:"amatewellnessny", cat:"Coaching"", location:", location:""},
-{name:"Jessica", handle:"jessjordan_businesscoach", cat:"Coaching", location:""},
-{name:"Karen", handle:"KarenLopez.LCSW", cat:"Medical", location:""},
-{name:"Katherine", handle:"studiokaterineg", cat:"Designer", location:""},
-{name:"Sandy", handle:"palmerospa129", cat:"Beauty", location:""},
-{name:"Lilliana", handle:"mrshlopez151", cat:"Supporter", location:""},
-{name:"Lisamarie", handle:"rosariomediasolutions", cat:"Social Media Management", location:""},
-{name:"Liz", handle:"lizkamali_", cat:"Coaching", location:""},
-{name:"Maria", handle:"eliteenergy___", cat:"Herbalife", location:""},
-{name:"Nicole", handle:"theskinwellnessco", cat:"Beauty Services", location:""},
-{name:"Pauline Vargas", handle:"designedbysisterhood", cat:"Consulting", location:"Hauppauge, NY"},
-{name:"Ronnette", handle:"breathepinkscents", cat:"Retail", location:""},
-{name:"Rosemary", handle:"vida.immersion", cat:"Arts", location:""},
-{name:"Sabrina", handle:"timeless_design_jewelry", cat:"Retail", location:""},
-{name:"Sandra", handle:"sandra_encarnacion_", cat:"Finance", location:""},
-{name:"Saphire", handle:"caughtyoulooking__", cat:"Beauty Services", location:""},
-{name:"Serena", handle:"foreverlyengraved", cat:"Retail", location:""},
-{name:"Yessica", handle:"jayscleaningservice_pr", cat:"Service Provider", location:""},
-{name:"Zaidy", handle:"zaidy_decor", cat:"Service Provider", location:""},
-{name:"LaShondra", handle:"WovenIntent_", cat:"Retail", location:""}
+  {name:"Alexa", handle:"theasetfreechapter", cat:"Faith", location:"Long Island, NY"},
+  {name:"Angie", handle:"childcareguru_angie", cat:"Consulting", location:"Queens, NY"},
+  {name:"Ariana", handle:"blessedorganix", cat:"Beauty Services", location:"Long Island, NY"},
+  {name:"Barbara", handle:"bscasimirri", cat:"Finance", location:"Long Island, NY"},
+  {name:"Chastity", handle:"brooklynpencil", cat:"Consulting", location:""},
+  {name:"Cheryl", handle:"retreatintobooks", cat:"Retreats", location:""},
+  {name:"Christina", handle:"thespotintottenville", cat:"Retail", location:"Staten Island, NY"},
+  {name:"Cici", handle:"hair_bycici", cat:"Beauty Services", location:"Brooklyn, NY"},
+  {name:"Cidel", handle:"beautybarbycp", cat:"Beauty Services", location:"Brooklyn, NY"},
+  {name:"Deanna", handle:"taxandrelaxinc", cat:"Finance", location:"Ozone Park, NY"},
+  {name:"Denise", handle:"thewanderingpage_li", cat:"Retail", location:"Bellmore, NY"},
+  {name:"Destiny", handle:"inkspiredbydes", cat:"Beauty Services", location:""},
+  {name:"Destiny", handle:"glambydes", cat:"Beauty Services", location:"Hauppauge, NY"},
+  {name:"Elisa", handle:"elisa.irvolino", cat:"Culinary", location:""},
+  {name:"Erika", handle:"redefining_strength_coach", cat:"Coaching", location:""},
+  {name:"Evie", handle:"wesnappedny", cat:"Entertainment", location:""},
+  {name:"Faith", handle:"theartsytravelista", cat:"Travel Advisor", location:""},
+  {name:"Gabriella", handle:"lashaholics.g", cat:"Beauty Services", location:""},
+  {name:"Helen", handle:"amatewellnessny", cat:"Coaching", location:""},
+  {name:"Jessica", handle:"jessjordan_businesscoach", cat:"Coaching", location:""},
+  {name:"Karen", handle:"KarenLopez.LCSW", cat:"Medical", location:""},
+  {name:"Katherine", handle:"studiokaterineg", cat:"Designer", location:""},
+  {name:"Sandy", handle:"palmerospa129", cat:"Beauty", location:""},
+  {name:"Lilliana", handle:"mrshlopez151", cat:"Supporter", location:""},
+  {name:"Lisamarie", handle:"rosariomediasolutions", cat:"Social Media Management", location:""},
+  {name:"Liz", handle:"lizkamali_", cat:"Coaching", location:""},
+  {name:"Maria", handle:"eliteenergy___", cat:"Herbalife", location:""},
+  {name:"Nicole", handle:"theskinwellnessco", cat:"Beauty Services", location:""},
+  {name:"Pauline Vargas", handle:"designedbysisterhood", cat:"Consulting", location:"Hauppauge, NY"},
+  {name:"Ronnette", handle:"breathepinkscents", cat:"Retail", location:""},
+  {name:"Rosemary", handle:"vida.immersion", cat:"Arts", location:""},
+  {name:"Sabrina", handle:"timeless_design_jewelry", cat:"Retail", location:""},
+  {name:"Sandra", handle:"sandra_encarnacion_", cat:"Finance", location:""},
+  {name:"Saphire", handle:"caughtyoulooking__", cat:"Beauty Services", location:""},
+  {name:"Serena", handle:"foreverlyengraved", cat:"Retail", location:""},
+  {name:"Yessica", handle:"jayscleaningservice_pr", cat:"Service Provider", location:""},
+  {name:"Zaidy", handle:"zaidy_decor", cat:"Service Provider", location:""},
+  {name:"LaShondra", handle:"WovenIntent_", cat:"Retail", location:""}
 ];
 
 const PHOTOS = {};
-const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const main = document.getElementById('main'), jump = document.getElementById('jump');
+
+const slug = s => s.toLowerCase()
+  .replace(/[^a-z0-9]+/g,'-')
+  .replace(/^-|-$/g,'');
+
+const esc = s => s.replace(/[&<>"]/g, c => ({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;'
+}[c]));
+
+const main = document.getElementById('main');
+const jump = document.getElementById('jump');
 
 const cats = [...new Set(MEMBERS.map(m => m.cat))].sort((a,b) => {
-  if (a==='Supporter') return 1; if (b==='Supporter') return -1; return a.localeCompare(b);
+  if (a === 'Supporter') return 1;
+  if (b === 'Supporter') return -1;
+  return a.localeCompare(b);
 });
 
 cats.forEach(c => {
+
   const id = 'c-' + slug(c);
   const label = c === 'Supporter' ? 'Supporters' : c;
-  jump.insertAdjacentHTML('beforeend', `<a href="#${id}">${esc(label)}</a>`);
-  const cards = MEMBERS.filter(m => m.cat === c).sort((a,b)=>a.name.localeCompare(b.name)).map(m => `
-    <article class="card" data-search="${esc((m.name+' '+m.handle+' '+m.cat+' '+(m.location || '')).toLowerCase())}">
-      <div class="photo"><img src="${PHOTOS[m.handle.toLowerCase()] || 'photos/'+esc(m.handle.toLowerCase())+'.jpg'}" alt="${esc(m.name)}" loading="lazy"
-        onerror="this.parentNode.innerHTML='<span>${esc(m.name[0])}</span>'"></div>
-      <div class="name">${esc(m.name)}</div>
-      <div class="cat">${esc(m.cat)}</div>
-      <div class="location">${esc(m.location || '')}</div>
-      <a class="btn" href="https://www.instagram.com/${encodeURIComponent(m.handle)}/" target="_blank" rel="noopener">@${esc(m.handle)}</a>
-    </article>`).join('');
-  main.insertAdjacentHTML('beforeend', `<section id="${id}" data-cat><h2>${esc(label)}</h2><div class="grid">${cards}</div></section>`);
+
+  jump.insertAdjacentHTML(
+    'beforeend',
+    `<a href="#${id}">${esc(label)}</a>`
+  );
+
+  const cards = MEMBERS
+    .filter(m => m.cat === c)
+    .sort((a,b) => a.name.localeCompare(b.name))
+    .map(m => `
+      <article class="card"
+        data-search="${esc((m.name+' '+m.handle+' '+m.cat+' '+(m.location || '')).toLowerCase())}">
+
+        <div class="photo">
+          <img
+            src="${PHOTOS[m.handle.toLowerCase()] || 'photos/'+esc(m.handle.toLowerCase())+'.jpg'}"
+            alt="${esc(m.name)}"
+            loading="lazy"
+            onerror="this.parentNode.innerHTML='<span>${esc(m.name[0])}</span>'">
+        </div>
+
+        <div class="name">${esc(m.name)}</div>
+
+        <div class="cat">${esc(m.cat)}</div>
+
+        <div class="location">${esc(m.location || '')}</div>
+
+        <a class="btn"
+          href="https://www.instagram.com/${encodeURIComponent(m.handle)}/"
+          target="_blank"
+          rel="noopener">
+          @${esc(m.handle)}
+        </a>
+
+      </article>
+    `).join('');
+
+  main.insertAdjacentHTML(
+    'beforeend',
+    `<section id="${id}" data-cat>
+      <h2>${esc(label)}</h2>
+      <div class="grid">${cards}</div>
+    </section>`
+  );
+
 });
 
 document.getElementById('q').addEventListener('input', e => {
+
   const t = e.target.value.trim().toLowerCase();
   let total = 0;
+
   document.querySelectorAll('section[data-cat]').forEach(sec => {
+
     let n = 0;
+
     sec.querySelectorAll('.card').forEach(card => {
+
       const show = !t || card.dataset.search.includes(t);
+
       card.style.display = show ? '' : 'none';
+
       if (show) n++;
+
     });
+
     sec.style.display = n ? '' : 'none';
+
     total += n;
+
   });
-  document.getElementById('none').style.display = total ? 'none' : 'block';
+
+  document.getElementById('none').style.display =
+    total ? 'none' : 'block';
+
 });
+
 </script>
 </body>
 </html>
