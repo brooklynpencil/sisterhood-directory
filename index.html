@@ -53,6 +53,12 @@ section h2::after{content:"";display:block;width:56px;height:2px;background:var(
 footer{text-align:center;padding:36px 16px;margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));background:var(--sand);font-family:'Cinzel',serif;letter-spacing:.18em;font-size:12px;color:var(--berry);text-transform:uppercase}
 footer b{display:block;font-weight:600;margin-top:6px}
 @media(min-width:720px){#q{max-width:360px;margin:0 auto;display:block}}
+  .location {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #777;
+  font-weight: 400;
+}
 </style>
 </head>
 <body>
@@ -142,6 +148,7 @@ cats.forEach(c => {
         onerror="this.parentNode.innerHTML='<span>${esc(m.name[0])}</span>'"></div>
       <div class="name">${esc(m.name)}</div>
       <div class="cat">${esc(m.cat)}</div>
+      <div class="location">${esc(m.location || '')}</div>
       <a class="btn" href="https://www.instagram.com/${encodeURIComponent(m.handle)}/" target="_blank" rel="noopener">@${esc(m.handle)}</a>
     </article>`).join('');
   main.insertAdjacentHTML('beforeend', `<section id="${id}" data-cat><h2>${esc(label)}</h2><div class="grid">${cards}</div></section>`);
