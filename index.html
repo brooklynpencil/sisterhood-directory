@@ -71,7 +71,7 @@ footer b{display:block;font-weight:600;margin-top:6px}
 
 <div class="bar">
   <div class="bar-inner">
-    <input id="q" type="search" placeholder="Search by name or category" aria-label="Search the directory">
+    <input id="q" type="search" placeholder="Search by name, category or location" aria-label="Search the directory">
   </div>
 </div>
 
@@ -138,7 +138,7 @@ cats.forEach(c => {
   const label = c === 'Supporter' ? 'Supporters' : c;
   jump.insertAdjacentHTML('beforeend', `<a href="#${id}">${esc(label)}</a>`);
   const cards = MEMBERS.filter(m => m.cat === c).sort((a,b)=>a.name.localeCompare(b.name)).map(m => `
-    <article class="card" data-search="${esc((m.name+' '+m.handle+' '+m.cat).toLowerCase())}">
+    <article class="card" data-search="${esc((m.name+' '+m.handle+' '+m.cat+' '+(m.location || '')).toLowerCase())}">
       <div class="photo"><img src="${PHOTOS[m.handle.toLowerCase()] || 'photos/'+esc(m.handle.toLowerCase())+'.jpg'}" alt="${esc(m.name)}" loading="lazy"
         onerror="this.parentNode.innerHTML='<span>${esc(m.name[0])}</span>'"></div>
       <div class="name">${esc(m.name)}</div>
